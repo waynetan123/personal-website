@@ -37,6 +37,9 @@ export const site = {
   name: 'Wayne Tan',
   title: 'Wayne Tan — Engineer',
   description: 'Engineer. I build software that is clear, calm, and built to last.',
+  // The two lines in the grey bar under the W1 chip. The first line is bold.
+  tagline: 'Full stack engineer and AI safety advocate',
+  status: 'Open to new roles and research collaborations',
   // Placeholder. Replace with your public contact address.
   email: 'hello@example.com',
   links: [
