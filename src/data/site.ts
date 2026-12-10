@@ -19,7 +19,6 @@ export interface Media {
 export interface Project {
   name: string;
   summary: string;
-  year: number;
   shape: Shape;
   /** Public link. Leave it out for a private project: the card then shows no link. */
   href?: string;
@@ -54,7 +53,6 @@ export const projects: Project[] = [
   {
     name: 'SSIP',
     summary: 'Splashtop Sales Intelligence Platform. An accounts generator and tracker for sales and marketing teams.',
-    year: 2026,
     shape: 'circle',
     media: {
       // GIPHY serves this clip. Its MP4 is 0.7 MB, and its GIF is 2.1 MB.
@@ -67,7 +65,6 @@ export const projects: Project[] = [
   {
     name: 'Preflight',
     summary: 'A firewall that tests each robot action in simulation first.',
-    year: 2026,
     shape: 'square',
     href: 'https://github.com/waynetan123/preflight',
     media: {
@@ -80,7 +77,6 @@ export const projects: Project[] = [
   {
     name: 'OPDiverse',
     summary: 'Do different post-training methods teach different skills?',
-    year: 2026,
     shape: 'triangle',
     href: 'https://github.com/waynetan123/OPDiverse',
     media: {
