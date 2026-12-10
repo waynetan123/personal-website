@@ -46,6 +46,8 @@ export const site = {
     { label: 'GitHub', href: 'https://github.com/waynetan123' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/wayne-tan-wei-en/' },
   ],
+  // The resume PDF in public/. Its file name is also the name of the download.
+  resume: '/wayne-tan-resume.pdf',
 };
 
 // The highlights carousel shows one card for each project, in this order.

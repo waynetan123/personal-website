@@ -1,0 +1,93 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
+
+const file = site.resume.split('/').pop();
+---
+
+<Base title={`Resume — ${site.name}`} description={`The resume of ${site.name}.`}>
+  <Nav />
+  <main>
+    <section>
+      <div class="head">
+        <h1 class="section-title">Resume.</h1>
+        <div class="actions">
+          <a class="lnk" href={site.resume} target="_blank" rel="noopener">Open in a new tab ↗</a>
+          <a class="pill" href={site.resume} download={file}>Download PDF</a>
+        </div>
+      </div>
+
+      <!-- The browser's own PDF viewer shows the file. It gives scroll, zoom, search and print. -->
+      <iframe class="viewer" src={`${site.resume}#view=FitH`} title={`Resume of ${site.name} (PDF)`}></iframe>
+
+      <!-- Most phone browsers cannot show a PDF inside a page, so phones get a button instead. -->
+      <div class="phone">
+        <p>Your browser opens the PDF in its own viewer.</p>
+        <a class="pill" href={site.resume} target="_blank" rel="noopener">Open the resume</a>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 56px 24px 64px;
+  }
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 24px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+    align-items: center;
+  }
+  .lnk {
+    font-size: 17px;
+    color: var(--link);
+  }
+  .lnk:hover {
+    text-decoration: underline;
+  }
+  .viewer {
+    display: block;
+    width: 100%;
+    /* About the shape of one A4 or Letter page, but no taller than the screen. */
+    height: min(calc(100vh - 140px), 1300px);
+    min-height: 600px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--tile);
+  }
+  .phone {
+    display: none;
+    padding: 40px 24px;
+    border-radius: 22px;
+    background: var(--tile);
+    text-align: center;
+  }
+  .phone p {
+    margin: 0 0 18px;
+    font-size: 17px;
+    color: var(--sub);
+  }
+  @media (max-width: 734px) {
+    .viewer,
+    .lnk {
+      display: none;
+    }
+    .phone {
+      display: block;
+    }
+  }
+</style>
