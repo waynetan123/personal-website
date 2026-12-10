@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+
+# Design mockups. Kept out of the repo.
+concepts/
