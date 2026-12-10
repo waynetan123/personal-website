@@ -7,7 +7,6 @@ const year = new Date().getFullYear();
 <footer>
   <span>© {year} {site.name}.</span>
   <span class="links">
-    {site.links.map((l) => <a href={l.href}>{l.label}</a>)}
     <a href={`mailto:${site.email}`}>Email</a>
   </span>
 </footer>
