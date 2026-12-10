@@ -40,8 +40,8 @@ export const site = {
   // The two lines in the grey bar under the W1 chip. The first line is bold.
   tagline: 'Full stack engineer and AI safety advocate',
   status: 'Open to new roles and research collaborations',
-  // Placeholder. Replace with your public contact address.
-  email: 'hello@example.com',
+  // Used by "Say hello", "Contact me" and the footer.
+  email: 'waynetan_work@icloud.com',
   links: [
     { label: 'GitHub', href: 'https://github.com/waynetan123' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/' },
