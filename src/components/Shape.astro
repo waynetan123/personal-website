@@ -1,0 +1,72 @@
+---
+import type { Shape } from '../data/site';
+
+interface Props {
+  shape: Shape;
+  /** Size in pixels. For "mark", this is the width of all three shapes together. */
+  size?: number;
+}
+
+const { shape, size = 72 } = Astro.props;
+---
+
+{
+  shape === 'mark' ? (
+    <span class="mark" style={`--s:${size * 0.28}px`} aria-hidden="true">
+      <i class="c" />
+      <i class="s" />
+      <i class="t" />
+    </span>
+  ) : (
+    <span class={`shape ${shape}`} style={`--s:${size}px`} aria-hidden="true" />
+  )
+}
+
+<style>
+  .shape {
+    display: block;
+    width: var(--s);
+    height: var(--s);
+  }
+  .circle {
+    border-radius: 50%;
+    background: var(--r);
+  }
+  .square {
+    width: calc(var(--s) * 0.92);
+    height: calc(var(--s) * 0.92);
+    border-radius: 8px;
+    background: var(--y);
+  }
+  .triangle {
+    width: 0;
+    height: 0;
+    border-left: calc(var(--s) * 0.55) solid transparent;
+    border-right: calc(var(--s) * 0.55) solid transparent;
+    border-bottom: calc(var(--s) * 0.97) solid var(--b);
+  }
+  .mark {
+    display: inline-flex;
+    gap: calc(var(--s) * 0.3);
+    align-items: flex-end;
+  }
+  .mark i {
+    display: block;
+    width: var(--s);
+    height: var(--s);
+  }
+  .mark .c {
+    border-radius: 50%;
+    background: var(--r);
+  }
+  .mark .s {
+    background: var(--y);
+  }
+  .mark .t {
+    width: 0;
+    height: 0;
+    border-left: calc(var(--s) * 0.55) solid transparent;
+    border-right: calc(var(--s) * 0.55) solid transparent;
+    border-bottom: var(--s) solid var(--b);
+  }
+</style>

@@ -1,0 +1,50 @@
+---
+import { site } from '../data/site';
+---
+
+<section id="top">
+  <small>{site.name}</small>
+  <h1 class="hx gt">Hello, world.</h1>
+  <p class="lede">I build software that is <strong>clear, calm, and built to last</strong>.</p>
+  <div class="ctas">
+    <a class="pill" href={`mailto:${site.email}`}>Work with me</a>
+    <a class="lnk" href="#work">See the work ›</a>
+  </div>
+</section>
+
+<style>
+  section {
+    padding: 76px 24px 40px;
+    text-align: center;
+  }
+  small {
+    display: block;
+    font-size: clamp(17px, 2.2vw, 22px);
+    font-weight: 600;
+    color: var(--sub);
+  }
+  h1 {
+    margin: 10px 0 18px;
+    font-size: clamp(52px, 10vw, 112px);
+  }
+  .lede {
+    max-width: 34ch;
+    margin: 0 auto;
+    font-size: clamp(17px, 2.2vw, 21px);
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--sub);
+  }
+  .lede strong {
+    font-weight: 600;
+    color: var(--fg);
+  }
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+    align-items: center;
+    justify-content: center;
+    margin-top: 28px;
+  }
+</style>
