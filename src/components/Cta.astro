@@ -1,0 +1,19 @@
+---
+import { site } from '../data/site';
+---
+
+<section id="contact">
+  <h2 class="hx gt">Let's build.</h2>
+  <a class="pill" href={`mailto:${site.email}`}>Say hello</a>
+</section>
+
+<style>
+  section {
+    padding: 72px 24px 80px;
+    text-align: center;
+  }
+  h2 {
+    margin-bottom: 24px;
+    font-size: clamp(44px, 8vw, 88px);
+  }
+</style>

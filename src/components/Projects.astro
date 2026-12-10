@@ -1,0 +1,93 @@
+---
+import { projects } from '../data/site';
+import Shape from './Shape.astro';
+---
+
+<section id="work">
+  <h2 class="section-title">What's in the box.</h2>
+  <p class="sub">Selected projects.</p>
+  <ul>
+    {
+      projects.map((p) => (
+        <li>
+          <a href={p.href}>
+            <span class="ic">
+              <Shape shape={p.shape} size={p.shape === 'mark' ? 80 : 72} />
+            </span>
+            <b>{p.name}</b>
+            <span class="sum">{p.summary}</span>
+            <span class="meta">
+              {p.year} · <span class="more">View ›</span>
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  section {
+    padding: 40px 12px 56px;
+    text-align: center;
+  }
+  .sub {
+    margin: 8px 0 0;
+    font-size: 17px;
+    color: var(--sub);
+  }
+  ul {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 36px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    padding: 28px 18px 24px;
+    border-radius: 24px;
+    background: var(--tile);
+    transition:
+      transform 0.25s ease,
+      background 0.25s ease;
+  }
+  a:hover {
+    transform: translateY(-4px);
+    background: var(--tile-hover);
+  }
+  .ic {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 84px;
+    margin-bottom: 16px;
+  }
+  b {
+    margin-bottom: 6px;
+    font-size: 17px;
+  }
+  .sum {
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--sub);
+  }
+  .meta {
+    margin-top: auto;
+    padding-top: 14px;
+    font-size: 13px;
+    color: var(--sub);
+  }
+  .more {
+    color: var(--link);
+  }
+  @media (max-width: 640px) {
+    ul {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>
