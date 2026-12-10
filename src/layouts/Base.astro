@@ -16,12 +16,6 @@ const { title = site.title, description = site.description } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <title>{title}</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@200;400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
   </head>
   <body>
     <div class="site"><slot /></div>
@@ -63,7 +57,14 @@ const { title = site.title, description = site.description } = Astro.props;
     --nav-fg: #424245;
     background: var(--bg);
     color: var(--fg);
-    font-family: Inter, -apple-system, 'SF Pro Display', system-ui, sans-serif;
+    /*
+     * SF Pro, the font of apple.com. Its licence does not permit a web font, so the page asks for the system font.
+     * On Apple devices, -apple-system (Safari, Firefox) and BlinkMacSystemFont (Chrome) give SF Pro.
+     * It changes from SF Pro Text to SF Pro Display at 20px and above. Other systems get the fallbacks of apple.com.
+     */
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    /* Apple's tracking for 17px body text. Larger text sets its own value. */
+    letter-spacing: -0.022em;
   }
   .site a {
     color: inherit;
@@ -80,16 +81,23 @@ const { title = site.title, description = site.description } = Astro.props;
     background-clip: text;
     color: transparent;
   }
+  /* Make the box as wide as the text, so the full gradient shows on the text. */
+  .hx.gt {
+    width: fit-content;
+    margin-inline: auto;
+  }
   .hx {
     font-weight: 800;
-    letter-spacing: -0.045em;
+    letter-spacing: -0.02em;
     line-height: 1;
     margin: 0;
   }
   .section-title {
     font-size: clamp(30px, 4.6vw, 48px);
-    font-weight: 800;
-    letter-spacing: -0.035em;
+    font-weight: 600;
+    line-height: 1.0834;
+    /* The same as the 48px section headline on apple.com. */
+    letter-spacing: -0.003em;
     margin: 0;
   }
   .pill {
