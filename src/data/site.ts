@@ -6,6 +6,8 @@ export interface Project {
   year: number;
   shape: Shape;
   href: string;
+  /** Optional screenshot, for example '/projects/atlas.png' in public/. Without it, the card draws the shape. */
+  image?: string;
 }
 
 export interface Skill {
