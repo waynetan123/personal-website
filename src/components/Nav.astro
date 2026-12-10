@@ -4,9 +4,10 @@ import { site } from '../data/site';
 
 <nav>
   <ul>
-    <li class="h"><a href="#top">Overview</a></li>
-    <li class="h"><a href="#work">Work</a></li>
-    <li class="h"><a href="#skills">Skills</a></li>
+    <li class="h"><a href="/#top">Overview</a></li>
+    <li class="h"><a href="/#work">Work</a></li>
+    <li class="h"><a href="/#skills">Skills</a></li>
+    <li><a href="/resume" aria-current={Astro.url.pathname.startsWith('/resume') ? 'page' : undefined}>Resume</a></li>
     {
       site.links.map((l) => (
         <li>
@@ -41,6 +42,10 @@ import { site } from '../data/site';
     list-style: none;
     margin: 0;
     padding: 0;
+  }
+  li a[aria-current='page'] {
+    color: var(--fg);
+    font-weight: 600;
   }
   li a:not(.pill):hover {
     color: var(--fg);
