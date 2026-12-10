@@ -37,34 +37,46 @@ const github = site.links.find((l) => l.label === 'GitHub');
           aria-roledescription="slide"
           aria-label={`${i + 1} of ${projects.length}: ${p.name}`}
         >
+          {p.media?.kind === 'video' ? (
+            <video
+              class="media"
+              src={p.media.src}
+              aria-label={p.media.alt}
+              title={p.media.credit}
+              data-clip
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+            />
+          ) : p.media ? (
+            <img
+              class:list={['media', { contain: p.media.fit === 'contain' }]}
+              src={p.media.src}
+              alt={p.media.alt}
+              title={p.media.credit}
+              loading="lazy"
+              decoding="async"
+            />
+          ) : (
+            <span class={`media art ${p.shape}`} aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </span>
+          )}
           <h3>
-            {p.name}.<br />
-            {p.summary}
+            {p.name}. {p.summary}
           </h3>
-          <div class="device">
-            <div class={`screen ${p.shape}`}>
-              {p.image ? (
-                <img src={p.image} alt={`Screenshot of ${p.name}`} loading="lazy" />
-              ) : (
-                <>
-                  <span class="art" aria-hidden="true">
-                    <i />
-                    <i />
-                    <i />
-                  </span>
-                  <span class="date">{p.name}</span>
-                  <span class="clock">{p.year}</span>
-                </>
-              )}
-            </div>
-          </div>
-          <a class="more" href={p.href}>View project ›</a>
+          {/* Like apple.com, the card shows no link text. The whole card is the link. */}
+          {p.href && <a class="cover" href={p.href} aria-label={`View ${p.name}`} />}
         </article>
       ))
     }
   </div>
 
-  <div class="controls">
+  <div class="controls" hidden={projects.length < 2}>
     <div class="dots" role="group" aria-label="Choose a project">
       {
         projects.map((p, i) => (
@@ -97,11 +109,22 @@ const github = site.links.find((l) => l.label === 'GitHub');
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+  // If the user reduces motion, stop the video clips. A GIF cannot be stopped from a script.
+  const syncClips = () =>
+    document.querySelectorAll<HTMLVideoElement>('[data-clip]').forEach((v) => {
+      if (reduceMotion.matches) v.pause();
+      else v.play().catch(() => {});
+    });
+  syncClips();
+  reduceMotion.addEventListener('change', syncClips);
+
   document.querySelectorAll<HTMLElement>('[data-highlights]').forEach((root) => {
     const track = root.querySelector<HTMLElement>('[data-track]')!;
     const slides = [...root.querySelectorAll<HTMLElement>('[data-slide]')];
     const dots = [...root.querySelectorAll<HTMLButtonElement>('[data-dot]')];
     const play = root.querySelector<HTMLButtonElement>('[data-play]')!;
+    // With one card, the controls are hidden and there is nothing to play.
+    if (slides.length < 2) return;
     const last = slides.length - 1;
     let index = 0;
     let started = false;
@@ -250,85 +273,75 @@ const github = site.links.find((l) => l.label === 'GitHub');
     outline: 2px solid var(--link);
     outline-offset: -2px;
   }
+  /* The clip fills the whole card. The text sits on top of it, as on apple.com. */
   .card {
+    position: relative;
+    isolation: isolate;
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: clamp(28px, 4vw, 52px) 20px clamp(28px, 4vw, 44px);
+    aspect-ratio: 16 / 7;
+    padding: clamp(28px, 3.2vw, 44px) 24px;
+    overflow: hidden;
     border-radius: 28px;
-    background: var(--bg);
+    background: #000;
+    color: #f5f5f7;
     text-align: center;
     scroll-snap-align: start;
   }
-  h3 {
-    max-width: 30ch;
-    margin: 0 0 clamp(24px, 3vw, 40px);
-    font-size: clamp(19px, 2.2vw, 28px);
-    font-weight: 600;
-    letter-spacing: 0.007em;
-    line-height: 1.2;
-  }
-  .more {
-    margin-top: 24px;
-    font-size: 17px;
-    color: var(--link);
-  }
-  .more:hover {
-    text-decoration: underline;
-  }
-
-  /* The device: a dark bezel with a silver rim, like a phone on its side. */
-  .device {
-    width: min(100%, 580px);
-    aspect-ratio: 1.5;
-    padding: clamp(6px, 1vw, 10px);
-    border-radius: clamp(22px, 4vw, 42px);
-    background: #1d1d1f;
-    box-shadow:
-      0 0 0 2px #c7c7cc,
-      0 24px 40px -24px rgba(0, 0, 0, 0.45);
-  }
-  .screen {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    height: 100%;
-    padding-top: 5%;
-    overflow: hidden;
-    border-radius: clamp(16px, 3.2vw, 33px);
-    color: #fff;
-    text-shadow: 0 1px 14px rgba(0, 0, 0, 0.18);
-  }
-  .screen::after {
-    content: '';
-    position: absolute;
-    bottom: 3.5%;
-    left: 50%;
-    width: 28%;
-    height: 4px;
-    border-radius: 2px;
-    background: rgba(255, 255, 255, 0.85);
-    transform: translateX(-50%);
-  }
-  .screen img {
+  .media {
     position: absolute;
     inset: 0;
+    z-index: -2;
     width: 100%;
     height: 100%;
     object-fit: cover;
   }
-  .date {
-    position: relative;
-    font-size: clamp(10px, 1.4vw, 14px);
-    font-weight: 600;
+  .media.contain {
+    object-fit: contain;
   }
-  .clock {
-    position: relative;
-    font-size: clamp(48px, 9vw, 104px);
-    font-weight: 200;
-    letter-spacing: -0.02em;
-    line-height: 1;
+  /* A dark shade behind the text, so white text stays readable on light clips. */
+  .card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.6) 28%, rgba(0, 0, 0, 0.2) 48%, transparent 65%);
+    pointer-events: none;
+  }
+  /* The sizes of typography-media-card-gallery-headline on apple.com: 28px, then 24px and 17px on smaller screens. */
+  h3 {
+    max-width: 30ch;
+    margin: 0;
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: 0.007em;
+    line-height: 1.1429;
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35);
+  }
+  @media (max-width: 1068px) {
+    h3 {
+      font-size: 24px;
+      letter-spacing: 0.009em;
+      line-height: 1.1667;
+    }
+  }
+  @media (max-width: 734px) {
+    h3 {
+      font-size: 17px;
+      letter-spacing: -0.022em;
+      line-height: 1.2353;
+    }
+  }
+  .cover {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+  }
+  .cover:focus-visible {
+    outline: 3px solid var(--link);
+    outline-offset: -3px;
   }
   .art i {
     position: absolute;
@@ -423,6 +436,9 @@ const github = site.links.find((l) => l.label === 'GitHub');
   }
 
   /* Controls: a pill of dots and a round play button. */
+  .controls[hidden] {
+    display: none;
+  }
   .controls {
     display: flex;
     gap: 16px;
@@ -523,7 +539,8 @@ const github = site.links.find((l) => l.label === 'GitHub');
       gap: 12px;
     }
     .card {
-      padding-inline: 14px;
+      aspect-ratio: 4 / 5;
+      padding-inline: 18px;
     }
     .controls {
       margin-top: 24px;
