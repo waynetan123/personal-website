@@ -41,7 +41,7 @@ export const site = {
   email: 'hello@example.com',
   links: [
     { label: 'GitHub', href: 'https://github.com/waynetan123' },
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/wayne-tan-wei-en/' },
   ],
 };
 

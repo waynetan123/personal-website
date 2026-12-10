@@ -3,11 +3,17 @@ import { site } from '../data/site';
 ---
 
 <nav>
-  <a class="who" href="#top">{site.name}</a>
   <ul>
     <li class="h"><a href="#top">Overview</a></li>
     <li class="h"><a href="#work">Work</a></li>
     <li class="h"><a href="#skills">Skills</a></li>
+    {
+      site.links.map((l) => (
+        <li>
+          <a href={l.href}>{l.label}</a>
+        </li>
+      ))
+    }
     <li><a class="pill sm" href={`mailto:${site.email}`}>Say hello</a></li>
   </ul>
 </nav>
@@ -19,7 +25,7 @@ import { site } from '../data/site';
     z-index: 10;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-end;
     padding: 12px 24px;
     font-size: 12px;
     letter-spacing: -0.01em;
@@ -27,12 +33,6 @@ import { site } from '../data/site';
     background: var(--nav-bg);
     border-bottom: 1px solid var(--line);
     backdrop-filter: saturate(180%) blur(20px);
-  }
-  .who {
-    font-size: 19px;
-    font-weight: 600;
-    letter-spacing: 0.012em;
-    color: var(--fg);
   }
   ul {
     display: flex;
@@ -42,7 +42,7 @@ import { site } from '../data/site';
     margin: 0;
     padding: 0;
   }
-  .h a:hover {
+  li a:not(.pill):hover {
     color: var(--fg);
   }
   @media (max-width: 640px) {
