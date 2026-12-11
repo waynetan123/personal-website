@@ -40,6 +40,7 @@ const github = site.links.find((l) => l.label === 'GitHub');
           {p.media?.kind === 'video' ? (
             <video
               class="media"
+              style={p.media.position && `object-position: ${p.media.position}`}
               src={p.media.src}
               aria-label={p.media.alt}
               title={p.media.credit}
@@ -53,6 +54,7 @@ const github = site.links.find((l) => l.label === 'GitHub');
           ) : p.media ? (
             <img
               class:list={['media', { contain: p.media.fit === 'contain' }]}
+              style={p.media.position && `object-position: ${p.media.position}`}
               src={p.media.src}
               alt={p.media.alt}
               title={p.media.credit}
