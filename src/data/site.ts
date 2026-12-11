@@ -50,8 +50,8 @@ export interface Profile {
 
 export const site = {
   name: 'Wayne Tan',
-  title: 'Wayne Tan — Engineer',
-  description: 'Engineer. I build software that is clear, calm, and built to last.',
+  title: 'Wayne Tan',
+  description: 'Full stack engineer and AI safety advocate',
   // The two lines in the grey bar under the photo. The first line is bold.
   tagline: 'Full stack engineer and AI safety advocate',
   status: 'Open to new roles and research collaborations',
