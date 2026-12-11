@@ -4,7 +4,10 @@ import { skills } from '../data/site';
 
 <!-- Four tall photo cards with a caption under each, like the feature rows on apple.com. -->
 <section id="skills" aria-labelledby="skills-title">
-  <h2 id="skills-title" class="section-title">Skills.</h2>
+  <div class="section-head">
+    <p class="eyebrow">Skills</p>
+    <h2 id="skills-title" class="headline">Trained on research.<br />Tested in production.</h2>
+  </div>
   <ul class="row">
     {
       skills.map((s) => (
@@ -33,10 +36,7 @@ import { skills } from '../data/site';
   section {
     max-width: 1308px;
     margin: 0 auto;
-    padding: 56px 24px 64px;
-  }
-  h2 {
-    margin-bottom: 32px;
+    padding: 72px 24px 64px;
   }
   .row {
     display: grid;
@@ -84,9 +84,11 @@ import { skills } from '../data/site';
   /* Phones: one row that scrolls sideways, with the edge of the next card in view. */
   @media (max-width: 734px) {
     section {
-      padding-inline: 0;
+      /* 64px at the top keeps the caption clear of the 50px nav bar when the page opens at #skills. */
+      padding: 64px 0 48px;
     }
-    h2 {
+    .section-head {
+      margin-bottom: 36px;
       padding-inline: 24px;
     }
     .row {
