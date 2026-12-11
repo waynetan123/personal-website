@@ -114,7 +114,7 @@ export const skills: Skill[] = [
   {
     name: 'AI safety research',
     detail:
-      'with Preflight, a library that simulates each action an LLM-driven robot proposes and blocks unsafe ones. Its threat model treats the LLM as untrusted, so a jailbreak cannot change a verdict.',
+      'with Preflight, a library that simulates each action an LLM-driven robot proposes and blocks unsafe ones.',
     image: {
       src: '/media/skills/ai-safety.jpg',
       alt: 'Two white Franka Research 3 robot arms hold a red ball between their grippers',
