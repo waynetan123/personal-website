@@ -27,10 +27,12 @@ export interface Project {
 }
 
 export interface Skill {
+  /** The bold start of the caption. */
   name: string;
+  /** The rest of the caption, in grey. It continues the sentence that `name` starts. */
   detail: string;
-  /** Self-rating from 1 to 5. */
-  level: 1 | 2 | 3 | 4 | 5;
+  /** The photo on the card. Add its credit to public/media/CREDITS.md too. */
+  image: { src: string; alt: string; credit: string };
 }
 
 export const site = {
@@ -96,10 +98,47 @@ export const projects: Project[] = [
   },
 ];
 
+// The skill cards. Each caption comes from the resume in public/wayne-tan-resume.pdf.
 export const skills: Skill[] = [
-  { name: 'TypeScript', detail: 'Frontend and Node', level: 5 },
-  { name: 'Python', detail: 'Services and data', level: 4 },
-  { name: 'Systems design', detail: 'Scale and reliability', level: 4 },
-  { name: 'Go', detail: 'CLIs and tools', level: 3 },
-  { name: 'Writing', detail: 'Docs and essays', level: 4 },
+  {
+    name: 'Machine learning',
+    detail:
+      'from training to evaluation: 40 LoRA runs with SFT, DPO and GRPO at NExT Research Centre, and a 13-benchmark harness for 31B models at Sanscritic Neolab.',
+    image: {
+      src: '/media/skills/machine-learning.jpg',
+      // An original render in the style of the 3Blue1Brown lessons. Make it again with scripts/make-loss-surface.py.
+      alt: 'A red loss surface on black, with a yellow gradient descent path down to the lowest valley',
+      credit: 'Original render for this site',
+    },
+  },
+  {
+    name: 'AI safety research',
+    detail:
+      'with Preflight, a library that simulates each action an LLM-driven robot proposes and blocks unsafe ones. Its threat model treats the LLM as untrusted, so a jailbreak cannot change a verdict.',
+    image: {
+      src: '/media/skills/ai-safety.jpg',
+      alt: 'Two white Franka Research 3 robot arms hold a red ball between their grippers',
+      credit: 'Franka Robotics, franka.de',
+    },
+  },
+  {
+    name: 'System design',
+    detail:
+      'for production: a sales intelligence platform on AWS with a PostgreSQL job queue at Splashtop, and end-to-end cloud architectures for Tencent and Shopee at Huawei Cloud.',
+    image: {
+      src: '/media/skills/system-design.jpg',
+      alt: 'The book Designing Data-Intensive Applications by Martin Kleppmann, with coloured tabs in its pages, on a wooden floor',
+      credit: 'Photo supplied by Wayne Tan. Author not known.',
+    },
+  },
+  {
+    name: 'Product management',
+    detail:
+      'that starts with the user: an AI chat in SSIP at Splashtop, so sales and marketing teams can use the platform without technical skills, and client requirements turned into six-figure contracts at Huawei Cloud.',
+    image: {
+      src: '/media/skills/product-management.jpg',
+      alt: 'A wall covered in colourful handwritten sticky notes',
+      credit: 'rawpixel, CC0',
+    },
+  },
 ];
