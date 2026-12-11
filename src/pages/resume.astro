@@ -19,18 +19,90 @@ const file = site.resume.split('/').pop();
         </div>
       </div>
 
-      <!-- The browser's own PDF viewer shows the file. It gives scroll, zoom, search and print. -->
-      <iframe class="viewer" src={`${site.resume}#view=FitH`} title={`Resume of ${site.name} (PDF)`}></iframe>
-
-      <!-- Most phone browsers cannot show a PDF inside a page, so phones get a button instead. -->
-      <div class="phone">
-        <p>Your browser opens the PDF in its own viewer.</p>
-        <a class="pill" href={site.resume} target="_blank" rel="noopener">Open the resume</a>
+      <!--
+        pdf.js draws each page of the PDF here, one under the other. The pages scroll with the page,
+        not in a frame of their own. A transparent text layer on each page keeps the text selectable.
+      -->
+      <div class="doc" data-resume={site.resume} role="document" aria-label={`Resume of ${site.name}`}>
+        <p class="fallback" data-fallback>
+          The resume did not load here. <a href={site.resume} target="_blank" rel="noopener">Open the PDF</a>.
+        </p>
+        <noscript>
+          <p class="fallback show">
+            Your browser does not run scripts, so the resume cannot show here.
+            <a href={site.resume} target="_blank" rel="noopener">Open the PDF</a>.
+          </p>
+        </noscript>
       </div>
     </section>
   </main>
   <Footer />
 </Base>
+
+<script>
+  import { getDocument, GlobalWorkerOptions, TextLayer } from 'pdfjs-dist';
+  import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
+
+  GlobalWorkerOptions.workerSrc = workerUrl;
+
+  const doc = document.querySelector<HTMLElement>('[data-resume]');
+  if (doc) {
+    const fallback = doc.querySelector<HTMLElement>('[data-fallback]')!;
+    let drawnWidth = 0;
+    let draw = 0;
+
+    getDocument({ url: doc.dataset.resume! })
+      .promise.then(async (pdf) => {
+        const pages = await Promise.all(Array.from({ length: pdf.numPages }, (_, i) => pdf.getPage(i + 1)));
+
+        // Draw all pages to the width of the column. The canvas has one pixel for each device pixel, so the text stays sharp.
+        const render = async () => {
+          const width = doc.clientWidth;
+          if (!width || width === drawnWidth) return;
+          drawnWidth = width;
+          const run = ++draw;
+          const sheets = await Promise.all(
+            pages.map(async (page) => {
+              const viewport = page.getViewport({ scale: width / page.getViewport({ scale: 1 }).width });
+              const ratio = window.devicePixelRatio || 1;
+              const sheet = document.createElement('div');
+              sheet.className = 'sheet';
+              sheet.style.aspectRatio = `${viewport.width} / ${viewport.height}`;
+              // The text layer sizes its text from this variable. The pdf.js viewer sets it on each page.
+              sheet.style.setProperty('--total-scale-factor', String(viewport.scale));
+              const canvas = document.createElement('canvas');
+              canvas.width = Math.floor(viewport.width * ratio);
+              canvas.height = Math.floor(viewport.height * ratio);
+              canvas.setAttribute('aria-hidden', 'true');
+              const text = document.createElement('div');
+              text.className = 'textLayer';
+              sheet.append(canvas, text);
+              await page.render({
+                canvas,
+                viewport,
+                transform: ratio === 1 ? undefined : [ratio, 0, 0, ratio, 0, 0],
+              }).promise;
+              await new TextLayer({ textContentSource: page.streamTextContent(), container: text, viewport }).render();
+              return sheet;
+            }),
+          );
+          // A newer resize started while these pages were in progress. Its pages replace these.
+          if (run === draw) doc.replaceChildren(...sheets);
+        };
+
+        await render();
+        let wait: number | undefined;
+        new ResizeObserver(() => {
+          window.clearTimeout(wait);
+          wait = window.setTimeout(render, 150);
+        }).observe(doc);
+      })
+      .catch((error) => {
+        console.error('The resume did not load:', error);
+        fallback.classList.add('show');
+      });
+  }
+</script>
 
 <style>
   section {
@@ -59,33 +131,92 @@ const file = site.resume.split('/').pop();
   .lnk:hover {
     text-decoration: underline;
   }
-  .viewer {
-    display: block;
-    width: 100%;
-    /* About the shape of one A4 or Letter page, but no taller than the screen. */
-    height: min(calc(100vh - 140px), 1300px);
-    min-height: 600px;
-    border: 0;
+
+  /* About the width of a printed page on a desk. The pages keep their own shape. */
+  .doc {
+    display: grid;
+    gap: 24px;
+    max-width: 860px;
+    margin: 0 auto;
   }
-  .phone {
+  .fallback {
     display: none;
-    padding: 40px 24px;
-    border-radius: 22px;
-    background: var(--tile);
-    text-align: center;
-  }
-  .phone p {
-    margin: 0 0 18px;
+    margin: 0;
     font-size: 17px;
     color: var(--sub);
+    text-align: center;
   }
+  .fallback.show {
+    display: block;
+  }
+  .fallback a {
+    color: var(--link);
+  }
+  /* The page has no border. A soft shadow shows its edge on the white background. */
+  .doc :global(.sheet) {
+    --scale-round-x: 1px;
+    --scale-round-y: 1px;
+    position: relative;
+    background: #fff;
+    box-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.06),
+      0 10px 30px -10px rgba(0, 0, 0, 0.12);
+  }
+  .doc :global(canvas) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* The text layer, from pdfjs-dist/web/pdf_viewer.css. The text is transparent, over the same text on the canvas. */
+  .doc :global(.textLayer) {
+    position: absolute;
+    inset: 0;
+    overflow: clip;
+    line-height: 1;
+    letter-spacing: normal;
+    word-spacing: normal;
+    text-align: initial;
+    text-size-adjust: none;
+    -webkit-text-size-adjust: none;
+    forced-color-adjust: none;
+    transform-origin: 0 0;
+    caret-color: CanvasText;
+    --min-font-size: 1;
+    --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size));
+    --min-font-size-inv: calc(1 / var(--min-font-size));
+  }
+  .doc :global(.textLayer :is(span, br)) {
+    position: absolute;
+    color: transparent;
+    white-space: pre;
+    cursor: text;
+    transform-origin: 0% 0%;
+    user-select: text;
+  }
+  .doc :global(.textLayer > :not(.markedContent)),
+  .doc :global(.textLayer .markedContent span:not(.markedContent)) {
+    z-index: 1;
+    --font-height: 0;
+    font-size: calc(var(--text-scale-factor) * var(--font-height));
+    --scale-x: 1;
+    --rotate: 0deg;
+    transform: rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv));
+  }
+  .doc :global(.textLayer .markedContent) {
+    display: contents;
+  }
+  .doc :global(.textLayer ::selection) {
+    background: rgba(0, 113, 227, 0.25);
+    color: transparent;
+  }
+
   @media (max-width: 734px) {
-    .viewer,
     .lnk {
       display: none;
     }
-    .phone {
-      display: block;
+    .doc {
+      gap: 16px;
     }
   }
 </style>
