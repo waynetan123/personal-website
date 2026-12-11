@@ -47,7 +47,7 @@ export const site = {
   name: 'Wayne Tan',
   title: 'Wayne Tan — Engineer',
   description: 'Engineer. I build software that is clear, calm, and built to last.',
-  // The two lines in the grey bar under the W1 chip. The first line is bold.
+  // The two lines in the grey bar under the photo. The first line is bold.
   tagline: 'Full stack engineer and AI safety advocate',
   status: 'Open to new roles and research collaborations',
   // Used by "Say hello", "Contact me" and the footer.

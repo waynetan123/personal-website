@@ -1,0 +1,98 @@
+---
+import { site } from '../data/site';
+---
+
+<!-- The photo stands in front of three faded lights in the theme colours: red, yellow and blue. -->
+<div class="wrap">
+  <div class="stage">
+    <div class="lights" aria-hidden="true">
+      <i class="red"></i>
+      <i class="blue"></i>
+      <i class="yellow"></i>
+    </div>
+    <img
+      class="me"
+      src="/media/wayne-tan-760.webp"
+      srcset="/media/wayne-tan-400.webp 400w, /media/wayne-tan-760.webp 760w"
+      sizes="(max-width: 734px) 64vw, 380px"
+      width="760"
+      height="1105"
+      alt={site.name}
+      fetchpriority="high"
+    />
+  </div>
+</div>
+
+<style>
+  .wrap {
+    /* The lights are wider than the photo. Cut them at the edge of the screen, so the page does not scroll sideways. */
+    overflow-x: clip;
+    padding: 28px 16px 8px;
+  }
+  .stage {
+    position: relative;
+    isolation: isolate;
+    width: clamp(240px, 64vw, 380px);
+    margin: 0 auto;
+  }
+  .me {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: auto;
+    /*
+      The bottom of the photo fades into the page. The fade starts slowly, is steepest near 72% and ends slowly,
+      so no line shows where it starts. A straight fade from 72% showed a line at the first jacket button.
+    */
+    --fade: linear-gradient(
+      180deg,
+      #000 44%,
+      rgba(0, 0, 0, 0.97) 51%,
+      rgba(0, 0, 0, 0.9) 58%,
+      rgba(0, 0, 0, 0.78) 65%,
+      rgba(0, 0, 0, 0.6) 72%,
+      rgba(0, 0, 0, 0.4) 79%,
+      rgba(0, 0, 0, 0.22) 86%,
+      rgba(0, 0, 0, 0.09) 93%,
+      transparent 100%
+    );
+    -webkit-mask-image: var(--fade);
+    mask-image: var(--fade);
+  }
+  .lights {
+    position: absolute;
+    inset: -12% -40% 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .lights i {
+    position: absolute;
+    display: block;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    filter: blur(clamp(30px, 9vw, 60px));
+  }
+  /* Low opacity and a large blur give the faded look. */
+  .red {
+    left: 10%;
+    top: 16%;
+    width: 46%;
+    background: var(--r);
+    opacity: 0.32;
+  }
+  .blue {
+    right: 8%;
+    top: 14%;
+    width: 48%;
+    background: var(--b);
+    opacity: 0.3;
+  }
+  .yellow {
+    left: 31%;
+    top: -4%;
+    width: 38%;
+    background: var(--y);
+    opacity: 0.4;
+  }
+</style>
