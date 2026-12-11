@@ -35,6 +35,14 @@ export interface Skill {
   image: { src: string; alt: string; credit: string };
 }
 
+export interface Profile {
+  name: string;
+  /** A page on this site (for example '/resume') or a full URL. A full URL opens in a new tab. */
+  href: string;
+  /** A screenshot of the page, 640 x 905. Add its source to public/media/CREDITS.md too. */
+  image: { src: string; alt: string };
+}
+
 export const site = {
   name: 'Wayne Tan',
   title: 'Wayne Tan — Engineer',
@@ -44,9 +52,10 @@ export const site = {
   status: 'Open to new roles and research collaborations',
   // Used by "Say hello", "Contact me" and the footer.
   email: 'waynetan_work@icloud.com',
+  // The nav and the footer show the links in this order, after "Resume".
   links: [
-    { label: 'GitHub', href: 'https://github.com/waynetan123' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/wayne-tan-wei-en/' },
+    { label: 'GitHub', href: 'https://github.com/waynetan123' },
   ],
   // The resume PDF in public/. Its file name is also the name of the download.
   resume: '/wayne-tan-resume.pdf',
@@ -139,6 +148,37 @@ export const skills: Skill[] = [
       src: '/media/skills/product-management.jpg',
       alt: 'A wall covered in colourful handwritten sticky notes',
       credit: 'rawpixel, CC0',
+    },
+  },
+];
+
+const link = (label: string) => site.links.find((l) => l.label === label)!.href;
+
+// The carousel under the skills, in this order. The first entry starts in the middle.
+export const profiles: Profile[] = [
+  {
+    name: 'Resume',
+    href: '/resume',
+    image: {
+      // The first page of the resume PDF. If you change the PDF, make this image again.
+      src: '/media/elsewhere/resume.jpg',
+      alt: 'The first page of my resume',
+    },
+  },
+  {
+    name: 'LinkedIn',
+    href: link('LinkedIn'),
+    image: {
+      src: '/media/elsewhere/linkedin.jpg',
+      alt: 'The LinkedIn page "What topics do you want to explore?"',
+    },
+  },
+  {
+    name: 'GitHub',
+    href: link('GitHub'),
+    image: {
+      src: '/media/elsewhere/github.jpg',
+      alt: 'The commit history of Preflight on GitHub',
     },
   },
 ];

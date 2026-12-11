@@ -1,0 +1,260 @@
+---
+import { profiles } from '../data/site';
+
+// Without the script, the first card is in the middle, the second on the right and the last on the left.
+const slot = (i: number) => (i === 0 ? 'center' : i === 1 ? 'right' : i === profiles.length - 1 ? 'left' : 'hidden');
+const external = (href: string) => /^https?:/.test(href);
+---
+
+<!-- A cover flow: the middle card faces the viewer, the side cards turn away behind it, and all cards have a reflection. -->
+<section id="find-me" aria-labelledby="find-me-title">
+  <div class="section-head">
+    <p class="eyebrow">Find me</p>
+    <h2 id="find-me-title" class="headline">Read me. Follow me.<br />Fork me.</h2>
+    <p class="lede">Find out all about me, from my first job to my other experiences to my last pull request.</p>
+  </div>
+
+  <div class="stage" data-profiles aria-roledescription="carousel" aria-label="Resume, LinkedIn and GitHub">
+    {
+      profiles.map((p, i) => (
+        <a
+          class="card"
+          href={p.href}
+          data-card
+          data-slot={slot(i)}
+          draggable="false"
+          aria-label={`${p.name}${external(p.href) ? ' (opens in a new tab)' : ''}`}
+          {...(external(p.href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+        >
+          <img
+            src={p.image.src}
+            alt={p.image.alt}
+            width="640"
+            height="905"
+            loading="lazy"
+            decoding="async"
+            draggable="false"
+          />
+        </a>
+      ))
+    }
+  </div>
+</section>
+
+<script>
+  // Every 4 seconds the row moves one step to the left. A click on a side card, a swipe, or the keyboard
+  // moves a card to the middle. A click on the middle card opens its page.
+  const STEP_MS = 4000;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  document.querySelectorAll<HTMLElement>('[data-profiles]').forEach((stage) => {
+    const cards = [...stage.querySelectorAll<HTMLAnchorElement>('[data-card]')];
+    const n = cards.length;
+    if (n < 3) return;
+    let index = 0;
+    let timer: number | undefined;
+    let inView = false;
+    let hover = false;
+    let swiped = false;
+
+    const slotOf = (i: number) => {
+      const offset = (i - index + n) % n;
+      return offset === 0 ? 'center' : offset === 1 ? 'right' : offset === n - 1 ? 'left' : 'hidden';
+    };
+
+    const goTo = (i: number) => {
+      index = (i + n) % n;
+      cards.forEach((card, c) => {
+        const from = card.dataset.slot;
+        const to = slotOf(c);
+        // A card that goes from one side to the other passes behind the middle card.
+        if ((from === 'left' && to === 'right') || (from === 'right' && to === 'left')) {
+          card.classList.add('behind');
+          window.setTimeout(() => card.classList.remove('behind'), 700);
+        }
+        card.dataset.slot = to;
+        // Only the middle card is in the tab order, so the keyboard does not stop on hidden cards.
+        card.tabIndex = to === 'center' ? 0 : -1;
+      });
+    };
+
+    const schedule = () => {
+      window.clearInterval(timer);
+      timer = undefined;
+      if (inView && !hover && !reduceMotion.matches) timer = window.setInterval(() => goTo(index + 1), STEP_MS);
+    };
+
+    // A click on a side card moves it to the middle. It does not open the page.
+    cards.forEach((card, c) =>
+      card.addEventListener('click', (e) => {
+        if (swiped || card.dataset.slot !== 'center') {
+          e.preventDefault();
+          if (!swiped) goTo(c);
+          schedule();
+        }
+      }),
+    );
+
+    // The arrow keys move the row while the middle card has the focus.
+    stage.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      goTo(index + (e.key === 'ArrowRight' ? 1 : -1));
+      cards[index].focus();
+      schedule();
+    });
+
+    // A swipe of 40px or more moves the row one step. The cards have draggable="false", because a link drag
+    // in the browser stops the pointer events before pointerup.
+    let startX = 0;
+    stage.addEventListener('pointerdown', (e) => {
+      startX = e.clientX;
+      swiped = false;
+    });
+    stage.addEventListener('pointerup', (e) => {
+      const dx = e.clientX - startX;
+      if (Math.abs(dx) < 40) return;
+      swiped = true;
+      goTo(index + (dx < 0 ? 1 : -1));
+      schedule();
+    });
+
+    // Pause while the pointer or the focus is on the row, and while the row is out of view.
+    stage.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'mouse') {
+        hover = true;
+        schedule();
+      }
+    });
+    stage.addEventListener('pointerleave', () => {
+      hover = false;
+      schedule();
+    });
+    stage.addEventListener('focusin', () => {
+      hover = true;
+      schedule();
+    });
+    stage.addEventListener('focusout', () => {
+      hover = false;
+      schedule();
+    });
+    new IntersectionObserver(
+      ([entry]) => {
+        inView = entry.isIntersecting;
+        schedule();
+      },
+      { threshold: 0.4 },
+    ).observe(stage);
+    reduceMotion.addEventListener('change', schedule);
+
+    goTo(0);
+  });
+</script>
+
+<style>
+  section {
+    max-width: 1308px;
+    margin: 0 auto;
+    padding: 72px 24px 88px;
+    /* The side cards can go past the edge on a phone. Cut them there, so the page does not scroll sideways. */
+    overflow-x: clip;
+  }
+  .lede {
+    max-width: 640px;
+    margin: 22px auto 0;
+    font-size: 17px;
+    line-height: 1.47;
+    letter-spacing: -0.022em;
+    color: var(--sub);
+  }
+
+  .stage {
+    --w: clamp(180px, 25vw, 300px);
+    --side-x: 66%;
+    --side-z: -180px;
+    --side-turn: 58deg;
+    position: relative;
+    /* The extra 90px is room for the reflection under the cards. */
+    height: calc(var(--w) * 1.414 + 90px);
+    perspective: 900px;
+    touch-action: pan-y;
+  }
+  .card {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: var(--w);
+    aspect-ratio: 640 / 905;
+    margin-left: calc(var(--w) / -2);
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.4);
+    transition:
+      transform 0.7s cubic-bezier(0.6, 0, 0.25, 1),
+      opacity 0.7s,
+      filter 0.7s;
+    /* The reflection on the floor. Chrome and Safari show it. Firefox does not support it and shows no reflection. */
+    -webkit-box-reflect: below 6px linear-gradient(transparent 72%, rgba(255, 255, 255, 0.28));
+    -webkit-tap-highlight-color: transparent;
+  }
+  .card img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    pointer-events: none;
+    user-select: none;
+  }
+  .card[data-slot='center'] {
+    z-index: 3;
+    /* No translateZ here: the browser enlarges a card that comes forward, and the text goes soft. */
+    transform: none;
+  }
+  .card[data-slot='left'] {
+    z-index: 2;
+    transform: translateX(calc(var(--side-x) * -1)) translateZ(var(--side-z)) rotateY(var(--side-turn));
+    filter: brightness(0.92);
+    cursor: pointer;
+  }
+  .card[data-slot='right'] {
+    z-index: 2;
+    transform: translateX(var(--side-x)) translateZ(var(--side-z)) rotateY(calc(var(--side-turn) * -1));
+    filter: brightness(0.92);
+    cursor: pointer;
+  }
+  .card[data-slot='hidden'] {
+    z-index: 0;
+    opacity: 0;
+    transform: translateZ(-300px);
+    pointer-events: none;
+  }
+  .card.behind {
+    z-index: 1;
+  }
+  .card:focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 4px;
+  }
+
+  /* Phones: a larger middle card. The side cards reach the edge of the screen. */
+  @media (max-width: 734px) {
+    section {
+      padding: 64px 0 64px;
+    }
+    .section-head {
+      padding-inline: 24px;
+    }
+    .stage {
+      --w: 54vw;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card {
+      transition: none;
+    }
+  }
+</style>

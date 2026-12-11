@@ -41,3 +41,20 @@
 The site loads these clips from the GIPHY servers. Their owners keep all rights.
 
 - "Cells Interactive Table": https://giphy.com/gifs/cells-4059oTcBztBdu
+
+## elsewhere/resume.jpg
+
+- Source: the first page of public/wayne-tan-resume.pdf.
+- Changes: rendered at 1131 x 1600 with `sips`, then resized to 640 x 905.
+
+## elsewhere/linkedin.jpg
+
+- Source: a screenshot of https://www.linkedin.com/top-content/, the public "Explore topics" page. The profile page needs a login, so it cannot be captured.
+- Copyright: LinkedIn Corporation. The page content is LinkedIn's work.
+- Changes: captured at 1100 x 1556 in Chrome on 10 December 2026, then resized to 640 x 905.
+
+## elsewhere/github.jpg
+
+- Source: a screenshot of https://github.com/waynetan123/preflight/commits/main/.
+- Changes: captured at 820 x 1160 in Chrome on 10 December 2026, then resized to 640 x 905. The screenshot does not update. Capture it again to show new commits.
+
