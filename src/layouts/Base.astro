@@ -100,6 +100,31 @@ const { title = site.title, description = site.description } = Astro.props;
     letter-spacing: -0.003em;
     margin: 0;
   }
+  /* The start of a section, like the iPhone Duo page: a small caption, then a large two-line headline. */
+  .section-head {
+    text-align: center;
+    margin-bottom: 56px;
+  }
+  .eyebrow {
+    margin: 0 0 14px;
+    font-size: clamp(17px, 1.6vw, 21px);
+    font-weight: 600;
+    line-height: 1.19;
+    letter-spacing: 0.011em;
+  }
+  .headline {
+    margin: 0;
+    font-size: clamp(40px, 6.4vw, 80px);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+  }
+  /* Phones: smaller, so that each sentence of the headline stays on one line. */
+  @media (max-width: 734px) {
+    .headline {
+      font-size: clamp(30px, 8.6vw, 40px);
+    }
+  }
   .pill {
     display: inline-block;
     background: var(--blue);
