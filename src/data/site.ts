@@ -44,9 +44,10 @@ export const site = {
   status: 'Open to new roles and research collaborations',
   // Used by "Say hello", "Contact me" and the footer.
   email: 'waynetan_work@icloud.com',
+  // The nav and the footer show the links in this order, after "Resume".
   links: [
-    { label: 'GitHub', href: 'https://github.com/waynetan123' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/wayne-tan-wei-en/' },
+    { label: 'GitHub', href: 'https://github.com/waynetan123' },
   ],
   // The resume PDF in public/. Its file name is also the name of the download.
   resume: '/wayne-tan-resume.pdf',
