@@ -10,6 +10,11 @@ export interface Media {
    * Use 'contain' for a clip with a black background, because the card is black.
    */
   fit?: 'cover' | 'contain';
+  /**
+   * Which part of the clip stays in view when 'cover' crops it, as a CSS object-position.
+   * The default is 'center'. On a phone the card is tall, so the sides of a wide clip are cut off.
+   */
+  position?: string;
   /** What the clip shows, for screen readers. */
   alt: string;
   /** Who made the clip. Also add it to public/media/CREDITS.md. */
@@ -84,10 +89,13 @@ export const projects: Project[] = [
     shape: 'square',
     href: 'https://github.com/waynetan123/preflight',
     media: {
-      src: '/media/mujoco-humanoid.gif',
-      kind: 'image',
-      alt: 'A MuJoCo simulation of a humanoid that falls to the floor',
-      credit: 'Google DeepMind, MuJoCo documentation (Apache 2.0)',
+      // A render from the Preflight repository: build/videos/no-guard/pinch_hand-0020.mp4.
+      src: '/media/preflight-pinch-hand.mp4',
+      kind: 'video',
+      // Keep the gripper and the hand on the right in view on a phone.
+      position: '78% center',
+      alt: 'In a MuJoCo simulation, a Franka robot arm with no guard closes its gripper on a human hand',
+      credit: 'Preflight, waynetan123/preflight',
     },
   },
   {

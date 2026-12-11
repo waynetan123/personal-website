@@ -1,11 +1,10 @@
 # Media credits
 
-## mujoco-humanoid.gif
+## preflight-pinch-hand.mp4
 
-- Source: https://github.com/google-deepmind/mujoco/blob/main/doc/images/models/humanoid.gif
-- Copyright: Google DeepMind
-- Licence: Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0
-- Changes: none
+- Source: a render from my own project, https://github.com/waynetan123/preflight (build/videos/no-guard/pinch_hand-0020.mp4).
+- Shows: the "pinch_hand" scene with no guard. The Franka arm closes its gripper on a human hand.
+- Changes: moved the index to the start of the file, so the browser can start the clip before the download ends.
 
 ## opdiverse-network.svg
 
