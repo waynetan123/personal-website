@@ -42,7 +42,7 @@ export interface Skill {
 
 export interface Profile {
   name: string;
-  /** A page on this site (for example '/resume') or a full URL. A full URL opens in a new tab. */
+  /** A file on this site (for example the resume PDF) or a full URL. Each card opens it in a new tab. */
   href: string;
   /** A screenshot of the page, 640 x 905. Add its source to public/media/CREDITS.md too. */
   image: { src: string; alt: string };
@@ -62,7 +62,7 @@ export const site = {
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/wayne-tan-wei-en/' },
     { label: 'GitHub', href: 'https://github.com/waynetan123' },
   ],
-  // The resume PDF in public/. Its file name is also the name of the download.
+  // The resume PDF in public/. The nav and the "Find me" card open it in a new tab, in the PDF viewer of the browser.
   resume: '/wayne-tan-resume.pdf',
 };
 
@@ -166,7 +166,7 @@ const link = (label: string) => site.links.find((l) => l.label === label)!.href;
 export const profiles: Profile[] = [
   {
     name: 'Resume',
-    href: '/resume',
+    href: site.resume,
     image: {
       // The first page of the resume PDF. If you change the PDF, make this image again.
       src: '/media/elsewhere/resume.jpg',
