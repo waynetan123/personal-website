@@ -3,7 +3,6 @@ import { profiles } from '../data/site';
 
 // Without the script, the first card is in the middle, the second on the right and the last on the left.
 const slot = (i: number) => (i === 0 ? 'center' : i === 1 ? 'right' : i === profiles.length - 1 ? 'left' : 'hidden');
-const external = (href: string) => /^https?:/.test(href);
 ---
 
 <!-- A cover flow: the middle card faces the viewer, the side cards turn away behind it, and all cards have a reflection. -->
@@ -23,8 +22,9 @@ const external = (href: string) => /^https?:/.test(href);
           data-card
           data-slot={slot(i)}
           draggable="false"
-          aria-label={`${p.name}${external(p.href) ? ' (opens in a new tab)' : ''}`}
-          {...(external(p.href) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+          aria-label={`${p.name} (opens in a new tab)`}
+          target="_blank"
+          rel="noopener noreferrer"
         >
           <img
             src={p.image.src}

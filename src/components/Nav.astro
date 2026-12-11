@@ -7,7 +7,7 @@ import { site } from '../data/site';
     <li class="h"><a href="/#top">Overview</a></li>
     <li class="h"><a href="/#work">Work</a></li>
     <li class="h"><a href="/#skills">Skills</a></li>
-    <li><a href="/resume" aria-current={Astro.url.pathname.startsWith('/resume') ? 'page' : undefined}>Resume</a></li>
+    <li><a href={site.resume} target="_blank" rel="noopener">Resume</a></li>
     {
       site.links.map((l) => (
         <li>

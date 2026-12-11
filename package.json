@@ -10,7 +10,6 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^7.4.14",
-    "pdfjs-dist": "^6.5.438"
+    "astro": "^7.4.14"
   }
 }
